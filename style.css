@@ -1,0 +1,118 @@
+:root {
+    --color-sobre: #F06292;       /* Rosa vibrante */
+    --color-oscuro: #880E4F;      /* Rosa vino profundo */
+    --color-medio: #C2185B;       /* Rosa medio */
+    --color-carta: #FFF1F8;       /* Blanco rosado */
+}
+
+body {
+    background-color: #FCE4EC; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Georgia', serif; /* Una letra más elegante */
+}
+
+/* --- FONDO DE CORAZONES ROSAS --- */
+.corazones-fondo {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="%23F06292"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    opacity: 0.3;
+    animation: flotar 18s linear infinite;
+}
+
+@keyframes flotar { from { background-position: 0 0; } to { background-position: 0 1000px; } }
+
+.contenedor-sobre { position: relative; cursor: pointer; z-index: 10; }
+
+.sobre {
+    position: relative;
+    width: 450px;
+    height: 300px;
+    background-color: var(--color-oscuro);
+    border-radius: 0 0 10px 10px;
+    transition: transform 0.6s ease;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.solapa {
+    position: absolute;
+    top: 0; left: 0;
+    border-left: 225px solid transparent;
+    border-right: 225px solid transparent;
+    border-top: 175px solid var(--color-sobre);
+    transform-origin: top;
+    transition: transform 0.4s 0.4s;
+    z-index: 6;
+}
+
+.izq {
+    position: absolute;
+    top: 0; left: 0;
+    border-left: 230px solid var(--color-medio);
+    border-top: 150px solid transparent;
+    border-bottom: 150px solid transparent;
+    z-index: 4;
+}
+
+.der {
+    position: absolute;
+    top: 0; right: 0;
+    border-right: 230px solid var(--color-medio);
+    border-top: 150px solid transparent;
+    border-bottom: 150px solid transparent;
+    z-index: 4;
+}
+
+.frente {
+    position: absolute;
+    bottom: 0; left: 0;
+    border-left: 225px solid transparent;
+    border-right: 225px solid transparent;
+    border-bottom: 165px solid var(--color-sobre);
+    z-index: 5;
+}
+
+.carta {
+    position: absolute;
+    top: 5px;
+    left: 15px;
+    width: 420px;
+    height: 290px;
+    background-color: var(--color-carta);
+    z-index: 2;
+    transition: transform 0.8s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    box-sizing: border-box;
+    border: 1px solid #F8BBD0;
+    border-radius: 5px;
+}
+
+.contenido-carta { text-align: center; }
+
+.icono-carta {
+    font-size: 2.5rem;
+    animation: brillo 2s infinite ease-in-out;
+}
+
+@keyframes brillo {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.carta h1 { color: #880E4F; margin: 10px 0; font-size: 1.6rem; }
+.carta p { color: #444; font-size: 1.1rem; line-height: 1.5; font-style: italic; }
+.firma { font-weight: bold; color: #C2185B; font-size: 1.1rem; margin-top: 15px; }
+
+/* --- ANIMACIÓN --- */
+.sobre.abierto .solapa { transform: rotateX(180deg); z-index: 1; }
+.sobre.abierto .carta { transform: translateY(-260px); z-index: 7; }
+.sobre.abierto { transform: translateY(100px); }
